@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1224">
+<meta name="description" content="Centro de Control NEXA AI: cronograma, seguimiento de jornadas, entregables y bitácora del proyecto.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icons/nexa-icon.svg" type="image/svg+xml">
+<title>NEXA AI · Centro de Control</title>
+<style>
+:root{
+ --bg:#080e1c;--panel:#101a2e;--panel2:#14213a;--line:#263653;--text:#edf4ff;
+ --muted:#9aabc5;--blue:#62a8ff;--cyan:#54e0df;--green:#59d6a2;--amber:#ffc66d;
+ --red:#ff7f91;--radius:18px;--shadow:0 18px 55px #0005;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 15% -10%,#17305a 0,transparent 38%),radial-gradient(ellipse at 100% 10%,#123c49 0,transparent 30%),var(--bg);color:var(--text);font:15px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.app{max-width:1240px;margin:auto;padding:26px 22px 70px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#1e4f91,#0e9aab);box-shadow:0 8px 25px #168dbb55;font-weight:900;font-size:22px}
+h1{font-size:20px;letter-spacing:.12em;margin:0}
+.subtitle{font-size:12px;color:var(--muted);letter-spacing:.08em}
+.header-actions{display:flex;gap:9px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#17243b;color:var(--text);border-radius:11px;padding:9px 13px;font-weight:650}
+.btn:hover{border-color:var(--blue);background:#1c3151}
+.btn.primary{background:linear-gradient(110deg,#2477d7,#087e91);border:0}
+.btn.small{padding:6px 10px;font-size:12px}
+.hero{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:17px}
+.panel{background:linear-gradient(145deg,#121f36ee,#0e1829f2);border:1px solid var(--line);border-radius:var(--radius);padding:19px;box-shadow:var(--shadow)}
+.hero-main{position:relative;overflow:hidden;min-height:210px}
+.hero-main:after{content:"N";position:absolute;right:25px;bottom:-68px;font-size:230px;font-weight:900;color:#ffffff08;pointer-events:none}
+.eyebrow{font-size:11px;color:var(--cyan);letter-spacing:.15em;text-transform:uppercase;font-weight:800}
+.hero h2{font-size:clamp(25px,4vw,36px);line-height:1.1;margin:10px 0 7px}
+.hero p{color:var(--muted);max-width:560px;margin:0 0 19px}
+.progress-wrap{max-width:570px}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin-bottom:7px}
+.progress{height:10px;background:#263650;border-radius:99px;overflow:hidden}
+.progress>span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:99px;transition:width .3s}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.stat{background:#14233b;border:1px solid #263a59;border-radius:15px;padding:15px}
+.stat strong{display:block;font-size:27px;line-height:1.15}
+.stat span{font-size:12px;color:var(--muted)}
+.stat .accent{color:var(--cyan)}
+.next{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.next small{color:var(--muted)}
+.next strong{display:block;margin-top:3px}
+.nav{display:flex;gap:8px;overflow:auto;padding:4px 0 14px;margin-bottom:5px;scrollbar-width:none}
+.nav button{white-space:nowrap;border:1px solid var(--line);background:#101b2d;color:var(--muted);padding:9px 14px;border-radius:999px}
+.nav button.active{background:#1b4770;color:#fff;border-color:#3c91d4}
+.section{margin-top:18px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
+.section h3{font-size:18px;margin:0}
+.section-head p{font-size:12px;color:var(--muted);margin:3px 0 0}
+.grid2{display:grid;grid-template-columns:1.25fr .75fr;gap:16px}
+.week{margin-bottom:14px}
+.week-title{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:#15243c;border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
+.week-title strong{font-size:13px}
+.week-title span{font-size:11px;color:var(--muted)}
+.day{display:grid;grid-template-columns:76px 1fr auto;gap:12px;align-items:center;padding:12px;border:1px solid #263653;background:#101a2b;border-radius:13px;margin:7px 0}
+.day.done{border-color:#28795f;background:#10251f}
+.day.today{border-color:#398ed8;box-shadow:0 0 0 1px #398ed833}
+.daydate{font-size:12px;color:var(--muted)}
+.daydate b{display:block;color:var(--text);font-size:14px}
+.daytitle{font-weight:700;font-size:13px}
+.daydesc{font-size:11px;color:var(--muted);margin-top:3px}
+.status{font-size:10px;padding:5px 8px;border-radius:99px;background:#263650;color:#bdcbe0;white-space:nowrap}
+.status.done{background:#174d3c;color:#8af0c0}
+.status.inprogress{background:#553e1b;color:#ffda91}
+.day-actions{display:flex;gap:6px;align-items:center}
+.check{width:34px;height:34px;border-radius:10px;border:1px solid var(--line);background:#172740;color:var(--green);font-size:17px}
+.achievement-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.achievement{border:1px solid var(--line);background:#111d30;border-radius:14px;padding:13px;opacity:.52;filter:saturate(.55)}
+.achievement.unlocked{opacity:1;filter:none;border-color:#397b9b;background:linear-gradient(145deg,#16334a,#122438)}
+.ach-icon{font-size:25px}
+.achievement strong{display:block;font-size:12px;margin:4px 0}
+.achievement small{font-size:11px;color:var(--muted)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;color:var(--muted);margin-bottom:5px}
+input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;background:#0b1526;color:var(--text);padding:10px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:var(--blue)}
+textarea{min-height:88px;resize:vertical}
+.field{margin-bottom:11px}
+.log-item{border-bottom:1px solid var(--line);padding:10px 0}
+.log-item:last-child{border:0}
+.log-item strong{font-size:13px}
+.log-item p{font-size:12px;color:var(--muted);margin:3px 0}
+.empty{font-size:12px;color:var(--muted);padding:14px 0}
+.notice{font-size:12px;color:var(--muted);background:#14233a;border:1px solid var(--line);padding:12px;border-radius:12px}
+footer{text-align:center;color:#71839e;font-size:11px;margin-top:28px}
+.modal{position:fixed;inset:0;background:#020712c9;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.modal.open{display:flex}
+.modal-card{width:min(560px,100%);max-height:90vh;overflow:auto;background:#111d31;border:1px solid #345071;border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.modal-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:14px}
+.modal-head h3{margin:0;font-size:17px}
+.close{border:0;background:transparent;color:var(--muted);font-size:24px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#173d39;border:1px solid #3d9b82;color:#d8fff0;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);display:none;z-index:20;font-size:13px}
+.toast.show{display:block}
+.hidden{display:none!important}
+@media(max-width:850px){.hero,.grid2{grid-template-columns:1fr}.hero-main{min-height:190px}}
+@media(max-width:560px){
+ .app{padding:16px 13px calc(35px + env(safe-area-inset-bottom))}
+ header{align-items:flex-start}.header-actions{max-width:130px}.header-actions .btn{font-size:11px;padding:8px}
+ .logo{width:42px;height:42px}h1{font-size:16px}.subtitle{font-size:10px}
+ .panel{padding:15px}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:23px}
+ .day{grid-template-columns:57px 1fr auto;gap:8px;padding:10px}
+ .daydate{font-size:10px}.daydate b{font-size:12px}.daytitle{font-size:12px}.daydesc{font-size:10px}
+ .status{display:none}.check{width:32px;height:32px}
+ .form-grid{grid-template-columns:1fr}.section-head{align-items:flex-start;flex-direction:column}
+}
+@media print{body{background:#fff;color:#111}.panel,.day{box-shadow:none;background:#fff;color:#111;border-color:#ccc}.nav,.header-actions,.check,.btn{display:none!important}.muted,.daydesc,.daydate{color:#555}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand"><div class="logo">N</div><div><h1>NEXA AI</h1><div class="subtitle">PROJECT CONTROL CENTER · V1.0</div></div></div>
+ <div class="header-actions">
+  <button class="btn" id="exportBtn">↓ Respaldo</button>
+  <button class="btn" id="importBtn">↑ Restaurar</button>
+  <input type="file" id="importFile" accept="application/json" class="hidden">
+ </div>
+</header>
+<section class="hero">
+ <div class="panel hero-main">
+  <div class="eyebrow">Mission dashboard / 2026—2027</div>
+  <h2>Construye. Documenta.<br><span style="color:var(--cyan)">Hazlo realidad.</span></h2>
+  <p>Centro de control para organizar las 25 jornadas, validar entregables y mantener la trazabilidad del proyecto NEXA AI.</p>
+  <div class="progress-wrap">
+   <div class="progress-meta"><span>Progreso del proyecto</span><b id="percent">0%</b></div>
+   <div class="progress"><span id="progressBar"></span></div>
+  </div>
+ </div>
+ <div class="panel">
+  <div class="stats">
+   <div class="stat"><strong id="completed">0/25</strong><span>Jornadas completadas</span></div>
+   <div class="stat"><strong id="hours">0 h</strong><span>Horas registradas</span></div>
+   <div class="stat"><strong id="deliverables">0/5</strong><span>Entregables aprobados</span></div>
+   <div class="stat"><strong class="accent" id="streak">0</strong><span>Jornadas completadas seguidas*</span></div>
+  </div>
+  <div class="next"><small>PRÓXIMA JORNADA</small><strong id="nextTitle">Acta de constitución</strong><small id="nextDate">30 de noviembre · 09:00</small></div>
+ </div>
+</section>
+<div class="nav">
+ <button class="active" data-target="schedule">Cronograma</button>
+ <button data-target="daily">Registro diario</button>
+ <button data-target="achievements">Logros</button>
+ <button data-target="journal">Bitácora</button>
+</div>
+<section class="section" id="schedule">
+ <div class="section-head"><div><h3>Ruta de trabajo</h3><p>25 jornadas · 5 semanas · 5 entregables</p></div><span class="eyebrow">09:00–13:15 · Tijuana</span></div>
+ <div id="scheduleList"></div>
+</section>
+<section class="section hidden" id="daily">
+ <div class="section-head"><div><h3>Cierre de jornada</h3><p>Registra resultados verificables, no solamente tiempo invertido.</p></div></div>
+ <div class="grid2">
+  <div class="panel">
+   <form id="dailyForm">
+    <div class="field"><label for="daySelect">Jornada</label><select id="daySelect"></select></div>
+    <div class="form-grid">
+     <div class="field"><label for="hoursInput">Horas efectivas</label><input id="hoursInput" type="number" min="0" max="12" step=".25" value="4"></div>
+     <div class="field"><label for="statusInput">Estado</label><select id="statusInput"><option value="done">Completada</option><option value="progress">En progreso</option><option value="blocked">Bloqueada</option></select></div>
+    </div>
+    <div class="field"><label for="resultInput">Resultado verificable</label><textarea id="resultInput" placeholder="¿Qué documento, decisión o artefacto quedó terminado?"></textarea></div>
+    <div class="field"><label for="blockerInput">Dificultades / bloqueos</label><textarea id="blockerInput" placeholder="¿Qué problema surgió? Escribe 'Ninguno' si no hubo."></textarea></div>
+    <div class="field"><label for="nextInput">Siguiente paso</label><input id="nextInput" placeholder="¿Qué debe retomarse en la próxima jornada?"></div>
+    <button class="btn primary" type="submit">Guardar registro</button>
+   </form>
+  </div>
+  <div class="panel">
+   <h3 style="margin-top:0">Reglas de calidad</h3>
+   <div class="notice">Una jornada se marca como completada cuando existe un resultado verificable y se puede revisar.</div>
+   <p style="font-size:12px;color:var(--muted)">• 4 horas efectivas como objetivo diario.<br>• Registra retrasos sin alterar fechas anteriores.<br>• Anota decisiones que afecten alcance o arquitectura.<br>• Un entregable se aprueba después de revisión.</p>
+   <div class="next"><small>ENTREGABLE ASOCIADO</small><strong id="linkedDeliverable">Documento de Visión y Alcance</strong></div>
+  </div>
+ </div>
+</section>
+<section class="section hidden" id="achievements">
+ <div class="section-head"><div><h3>Insignias de progreso</h3><p>Se desbloquean al completar y aprobar cada entregable.</p></div></div>
+ <div class="achievement-grid" id="achievementGrid"></div>
+</section>
+<section class="section hidden" id="journal">
+ <div class="section-head"><div><h3>Bitácora del proyecto</h3><p>Historial de sesiones y resultados guardados en este navegador.</p></div><button class="btn small" id="printBtn">Imprimir / PDF</button></div>
+ <div class="panel" id="logList"><div class="empty">Aún no hay registros. Tu primera jornada será el 30 de noviembre.</div></div>
+</section>
+<footer>NEXA AI · Centro de Control · Los datos se guardan localmente en este navegador. Exporta un respaldo con regularidad.</footer>
+</div>
+<div class="modal" id="detailModal"><div class="modal-card">
+ <div class="modal-head"><h3 id="modalTitle">Detalle de jornada</h3><button class="close" id="closeModal">×</button></div>
+ <p id="modalDate" style="color:var(--cyan);font-size:12px"></p>
+ <p id="modalDesc" style="color:var(--muted);font-size:13px"></p>
+ <div class="notice" id="modalDeliverable"></div>
+ <div style="display:flex;gap:8px;margin-top:16px;flex-wrap:wrap"><button class="btn primary" id="modalRegister">Registrar resultado</button><button class="btn" id="modalToggle">Marcar completada</button></div>
+</div></div>
+<div class="toast" id="toast"></div>
+<script>
+const days=[
+["2026-11-30","Acta de constitución","Definir propósito del proyecto NEXA AI, visión inicial, responsables, objetivos generales y criterios de dirección.",1],
+["2026-12-01","Antecedentes y problemática","Documentar contexto, necesidades que atenderá NEXA AI, problemas actuales de los usuarios y oportunidad del producto.",1],
+["2026-12-02","Justificación y objetivos","Redactar justificación, objetivo general y objetivos específicos medibles del proyecto.",1],
+["2026-12-03","Público objetivo y propuesta de valor","Definir perfiles de usuario, necesidades principales y propuesta de valor del asistente.",1],
+["2026-12-04","Alcance V1.0 y revisión","Delimitar funciones incluidas y excluidas, restricciones, supuestos y criterios de éxito. Cerrar y entregar el Documento de Visión y Alcance.",1],
+["2026-12-07","Identificación de actores","Identificar actores, roles, objetivos, permisos e interacciones con el sistema.",2],
+["2026-12-08","Requisitos funcionales","Especificar y numerar los requisitos funcionales RF de NEXA AI.",2],
+["2026-12-09","Requisitos no funcionales","Definir requisitos de seguridad, privacidad, rendimiento, disponibilidad, usabilidad y mantenibilidad.",2],
+["2026-12-10","Casos de uso y diagramas","Documentar casos de uso, flujos principales, alternos y diagramas correspondientes.",2],
+["2026-12-11","Criterios de aceptación y revisión","Definir criterios de aceptación, revisar consistencia y cerrar la Especificación de Requisitos (SRS).",2],
+["2026-12-14","Arquitectura general","Definir arquitectura de alto nivel, capas, componentes principales y principios de diseño.",3],
+["2026-12-15","Arquitectura Android","Diseñar la estructura Android con Kotlin, Jetpack Compose, MVVM/Clean Architecture y módulos.",3],
+["2026-12-16","Arquitectura de IA híbrida","Diseñar motor local y motor cloud, orquestador de IA, selección de herramientas y límites de seguridad.",3],
+["2026-12-17","Diseño de módulos y comunicación","Definir responsabilidades, contratos, flujos de datos e interfaces entre módulos y servicios.",3],
+["2026-12-18","Diagramas y revisión de arquitectura","Completar diagramas, revisar decisiones técnicas y cerrar el Documento de Arquitectura de Software.",3],
+["2026-12-21","Modelo de datos","Identificar entidades, atributos, relaciones y reglas de integridad para los datos de la aplicación.",4],
+["2026-12-22","Diseño de base de datos","Construir modelo lógico/físico inicial, definir tablas, claves, índices y estrategia local con Room.",4],
+["2026-12-23","Mapa de navegación","Definir estructura de pantallas, navegación y recorridos principales del usuario.",4],
+["2026-12-24","Prototipos de interfaces","Preparar wireframes/prototipos de las pantallas principales y documentar criterios de interacción.",4],
+["2026-12-26","Revisión y aprobación de DB + UI/UX","Revisar el modelo de datos y los prototipos, registrar ajustes y cerrar el Diseño de Base de Datos y UI/UX.",4],
+["2026-12-28","Plan de pruebas","Definir niveles, tipos, estrategia, entorno, datos y criterios de entrada/salida de pruebas.",5],
+["2026-12-29","Matriz de trazabilidad","Relacionar requisitos, componentes de diseño, implementación prevista y casos de prueba.",5],
+["2026-12-30","Restricciones y riesgos","Documentar riesgos técnicos y de producto, probabilidad, impacto, mitigación y restricciones.",5],
+["2026-12-31","Integración documental","Integrar documentos, normalizar identificadores, versiones, referencias y formato del paquete.",5],
+["2027-01-02","Revisión final y aprobación","Realizar revisión integral, corregir observaciones y aprobar el paquete documental NEXA AI V1.0 listo para implementación.",5]
+];
+const deliverables=[
+["Visión y Alcance","4 dic 2026","Documento de Visión y Alcance"],
+["Requisitos (SRS)","11 dic 2026","Especificación de Requisitos"],
+["Arquitectura","18 dic 2026","Documento de Arquitectura de Software"],
+["Diseño DB + UI/UX","26 dic 2026","Diseño de Base de Datos y UI/UX"],
+["Paquete documental V1.0","2 ene 2027","Paquete documental consolidado y aprobado"]
+];
+const KEY="nexa-control-v1";
+let state=loadState(),selectedDay=0;
+function loadState(){try{return JSON.parse(localStorage.getItem(KEY))||{records:{},approvals:{}}}catch(e){return{records:{},approvals:{}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render();showToast("Cambios guardados en este dispositivo");}
+function fmtDate(s){return new Date(s+"T12:00:00").toLocaleDateString("es-MX",{weekday:"short",day:"numeric",month:"short"})}
+function fmtLong(s){return new Date(s+"T12:00:00").toLocaleDateString("es-MX",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function rec(i){return state.records[i]||null}
+function isDone(i){return rec(i)?.status==="done"}
+function render(){
+ const done=days.filter((d,i)=>isDone(i)).length,hrs=days.reduce((a,d,i)=>a+(Number(rec(i)?.hours)||0),0);
+ const approved=deliverables.filter((d,i)=>!!state.approvals[i]).length;
+ document.getElementById("completed").textContent=done+"/25";
+ document.getElementById("hours").textContent=hrs+" h";
+ document.getElementById("deliverables").textContent=approved+"/5";
+ document.getElementById("percent").textContent=Math.round(done/25*100)+"%";
+ document.getElementById("progressBar").style.width=(done/25*100)+"%";
+ let streak=0;for(let i=0;i<days.length;i++){if(isDone(i))streak++;else if(rec(i))streak=0}
+ document.getElementById("streak").textContent=streak;
+ const next=days.findIndex((d,i)=>!isDone(i));
+ document.getElementById("nextTitle").textContent=next<0?"¡Plan completado!":days[next][1];
+ document.getElementById("nextDate").textContent=next<0?"Has completado las 25 jornadas":fmtLong(days[next][0])+" · 09:00";
+ renderSchedule();renderAchievements();renderLogs();renderSelect();
+}
+function renderSchedule(){
+ const root=document.getElementById("scheduleList");root.innerHTML="";
+ for(let w=1;w<=5;w++){
+  const section=document.createElement("div");section.className="week";
+  const count=days.filter(d=>d[3]===w).filter(d=>isDone(days.indexOf(d))).length;
+  const range=[["30 nov – 4 dic","Visión y alcance"],["7 – 11 dic","Requisitos"],["14 – 18 dic","Arquitectura"],["21 – 26 dic","Diseño"],["28 dic – 2 ene","Cierre documental"]][w-1];
+  section.innerHTML=`<div class="week-title"><strong>SEMANA ${w} · ${range[1]}</strong><span>${count}/5 jornadas · ${range[0]}</span></div>`;
+  days.forEach((d,i)=>{
+   if(d[3]!==w)return;
+   const r=rec(i),div=document.createElement("div");div.className="day"+(isDone(i)?" done":"");
+   div.innerHTML=`<div class="daydate">${fmtDate(d[0])}<b>${String(i+1).padStart(2,"0")}/25</b></div><div><div class="daytitle">${esc(d[1])}</div><div class="daydesc">${esc(d[2])}</div></div><div class="day-actions"><span class="status ${isDone(i)?"done":r?.status==="progress"?"inprogress":""}">${isDone(i)?"Completada":r?.status==="progress"?"En progreso":r?.status==="blocked"?"Bloqueada":"Pendiente"}</span><button class="check" aria-label="Ver detalle" data-detail="${i}">${isDone(i)?"✓":"›"}</button></div>`;
+   section.appendChild(div);
+  });
+  root.appendChild(section);
+ }
+ root.querySelectorAll("[data-detail]").forEach(b=>b.addEventListener("click",()=>openDetail(Number(b.dataset.detail))));
+}
+function renderAchievements(){
+ const root=document.getElementById("achievementGrid");root.innerHTML="";
+ deliverables.forEach((d,i)=>{
+  const item=document.createElement("div");item.className="achievement"+(state.approvals[i]?" unlocked":"");
+  item.innerHTML=`<div class="ach-icon">${state.approvals[i]?"🏆":"🔒"}</div><strong>NIVEL ${i+1} · ${esc(d[0])}</strong><small>${state.approvals[i]?"Insignia desbloqueada": "Entrega: "+d[1]}</small><div style="margin-top:9px"><button class="btn small" data-approve="${i}">${state.approvals[i]?"Revocar aprobación":"Aprobar entregable"}</button></div>`;
+  root.appendChild(item);
+ });
+ root.querySelectorAll("[data-approve]").forEach(b=>b.addEventListener("click",()=>toggleApproval(Number(b.dataset.approve))));
+}
+function toggleApproval(i){
+ if(state.approvals[i]){if(!confirm("¿Revocar la aprobación de este entregable?"))return;delete state.approvals[i]}
+ else{if(!confirm("Confirma que el entregable está terminado y revisado. ¿Desbloquear insignia?"))return;state.approvals[i]={date:new Date().toISOString()}}
+ save();
+}
+function renderSelect(){
+ const s=document.getElementById("daySelect"),old=s.value;s.innerHTML="";
+ days.forEach((d,i)=>{const o=document.createElement("option");o.value=i;o.textContent=`Jornada ${i+1} · ${fmtDate(d[0])} · ${d[1]}`;s.appendChild(o)});
+ if(old)s.value=old;
+}
+function renderLogs(){
+ const root=document.getElementById("logList"),items=Object.entries(state.records).sort((a,b)=>Number(b[0])-Number(a[0]));
+ if(!items.length){root.innerHTML='<div class="empty">Aún no hay registros. Tu primera jornada será el 30 de noviembre.</div>';return}
+ root.innerHTML=items.map(([i,r])=>`<div class="log-item"><strong>Jornada ${Number(i)+1} · ${esc(days[Number(i)][1])}</strong><p>${fmtLong(days[Number(i)][0])} · ${r.hours||0} horas · ${r.status==="done"?"Completada":r.status==="progress"?"En progreso":"Bloqueada"}</p><p><b>Resultado:</b> ${esc(r.result||"Sin especificar")}</p><p><b>Bloqueos:</b> ${esc(r.blocker||"Ninguno registrado")}</p><p><b>Siguiente paso:</b> ${esc(r.next||"No especificado")}</p></div>`).join("");
+}
+function openDetail(i){
+ selectedDay=i;const d=days[i],r=rec(i);
+ document.getElementById("modalTitle").textContent=`Jornada ${i+1} · ${d[1]}`;
+ document.getElementById("modalDate").textContent=fmtLong(d[0])+" · 09:00–13:15";
+ document.getElementById("modalDesc").textContent=d[2];
+ document.getElementById("modalDeliverable").textContent="Entregable asociado: "+deliverables[d[3]-1][2]+(i%5===4?" · Fecha de entrega":"");
+ document.getElementById("modalToggle").textContent=isDone(i)?"Marcar como pendiente":"Marcar completada";
+ document.getElementById("detailModal").classList.add("open");
+}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function showToast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");setTimeout(()=>el.classList.remove("show"),2300)}
+document.getElementById("dailyForm").addEventListener("submit",e=>{
+ e.preventDefault();const i=Number(document.getElementById("daySelect").value);
+ state.records[i]={hours:Number(document.getElementById("hoursInput").value)||0,status:document.getElementById("statusInput").value,result:document.getElementById("resultInput").value.trim(),blocker:document.getElementById("blockerInput").value.trim(),next:document.getElementById("nextInput").value.trim(),updated:new Date().toISOString()};
+ save();document.getElementById("dailyForm").reset();document.getElementById("hoursInput").value=4;
+});
+document.getElementById("daySelect").addEventListener("change",e=>{
+ const r=rec(Number(e.target.value));document.getElementById("hoursInput").value=r?.hours??4;document.getElementById("statusInput").value=r?.status??"progress";document.getElementById("resultInput").value=r?.result??"";document.getElementById("blockerInput").value=r?.blocker??"";document.getElementById("nextInput").value=r?.next??"";
+});
+document.getElementById("modalRegister").addEventListener("click",()=>{
+ document.getElementById("detailModal").classList.remove("open");document.querySelector('[data-target="daily"]').click();document.getElementById("daySelect").value=selectedDay;document.getElementById("daySelect").dispatchEvent(new Event("change"));
+});
+document.getElementById("modalToggle").addEventListener("click",()=>{
+ const i=selectedDay;if(isDone(i)){state.records[i].status="progress"}else{state.records[i]={...(rec(i)||{}),hours:rec(i)?.hours??4,status:"done",result:rec(i)?.result||"Jornada marcada como completada; agrega el resultado verificable en el registro diario.",blocker:rec(i)?.blocker||"",next:rec(i)?.next||"",updated:new Date().toISOString()}}
+ document.getElementById("detailModal").classList.remove("open");save();
+});
+document.getElementById("closeModal").addEventListener("click",()=>document.getElementById("detailModal").classList.remove("open"));
+document.getElementById("detailModal").addEventListener("click",e=>{if(e.target.id==="detailModal")e.currentTarget.classList.remove("open")});
+document.querySelectorAll(".nav button").forEach(b=>b.addEventListener("click",()=>{
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x===b));
+ ["schedule","daily","achievements","journal"].forEach(id=>document.getElementById(id).classList.toggle("hidden",id!==b.dataset.target));
+}));
+document.getElementById("exportBtn").addEventListener("click",()=>{
+ const blob=new Blob([JSON.stringify({app:"NEXA AI Control Center",version:1,exportedAt:new Date().toISOString(),state},null,2)],{type:"application/json"});
+ const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="NEXA-AI-respaldo.json";a.click();URL.revokeObjectURL(a.href);showToast("Respaldo preparado");
+});
+document.getElementById("importBtn").addEventListener("click",()=>document.getElementById("importFile").click());
+document.getElementById("importFile").addEventListener("change",async e=>{
+ const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!data.state?.records||!data.state?.approvals)throw Error();if(!confirm("Restaurar este respaldo reemplazará los datos actuales de este navegador. ¿Continuar?"))return;state=data.state;save();}catch(err){alert("No se pudo leer el respaldo. Verifica que sea un archivo JSON de NEXA AI.")}e.target.value="";
+});
+document.getElementById("printBtn").addEventListener("click",()=>window.print());
+render();
+if ("serviceWorker" in navigator) {
+ window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(err => console.warn("No se pudo activar el modo offline:", err)));
+}
+</script>
+</body>
+</html>
